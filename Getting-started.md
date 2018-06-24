@@ -1,5 +1,9 @@
 # Getting started
 
+## Required
+
+Bash 4.2 or later ( But recommend Bash 4.4 or later )
+
 ## Installing pgenv2
 
 **Clone the Github project:**
