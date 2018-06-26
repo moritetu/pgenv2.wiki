@@ -116,3 +116,14 @@ In addition to it, you can pass arbitrary commands as arguments.
 ```bash
 $ pgenv prefix --bin initdb pgdata
 ``` 
+
+### Link to the existed one
+
+If built version already exists, you can make a link to it with arbitrary name.
+
+```bash
+$ pgenv link /path/to/existed/postgresql mypg
+$ pgenv list
+* 10.4       
+  mypg    
+```
