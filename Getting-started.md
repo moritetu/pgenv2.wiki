@@ -115,6 +115,11 @@ In addition to it, you can pass arbitrary commands as arguments.
 
 ```bash
 $ pgenv prefix --bin initdb pgdata
+$ pgenv prefix --source 'find src/backend -type f -name "*.c" | xargs grep "too many clients"'
+src/backend/postmaster/postmaster.c:					 errmsg("sorry, too many clients already")));
+src/backend/storage/ipc/procarray.c:				 errmsg("sorry, too many clients already")));
+src/backend/storage/ipc/sinvaladt.c:					 errmsg("sorry, too many clients already")));
+src/backend/storage/lmgr/proc.c:				 errmsg("sorry, too many clients already")));
 ``` 
 
 ### Link to the existed one
