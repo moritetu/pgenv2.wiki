@@ -48,6 +48,34 @@ $ pgenv list
   10.4       
 ```
 
+### Customizing configure options
+
+You can customize configure options with `configure` command.
+
+```bash
+# With EDITOR
+$ pgenv configure -e
+# From STDIN
+$ pgenv configure -e <<EOF
+--with-libxml
+EOF
+```
+
+Configure options file is read with the following priority:
+
+1.`$PGENV_ROOT/configure_options-<version>`
+```
+pgenv configure -e [--global]
+```
+2.`$PGENV_ROOT/configure_options`
+```
+pgenv configure -e --default
+```
+3.`$PWD/pgenv_configure_opts`
+```
+pgenv configure -e --local
+```
+
 ### Setting default PostgreSQL
 
 You can set the version to be used by default with `global` command.
