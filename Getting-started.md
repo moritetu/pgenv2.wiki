@@ -160,3 +160,25 @@ $ pgenv list
 * 10.4       
   mypg    
 ```
+
+### Executing command
+
+You can execute commands with any version you specify.
+ 
+```bash
+$ pgenv exec -v 9.6.9 <<EOF
+initdb pgdata
+pg_ctl -D pgdata -l postgresql.log start
+EOF
+```
+
+`pgenv exec` command tries to read environment variables from `pgenv_myenv` file in the current directory. You can create its file with `pgenv env` command.
+
+```bash
+$ pgenv env -w -v 9.6.9
+file created: /Users/guests/pgenv_myenv-9.6.9
+$ pgenv exec -v 9.6.9 <<'EOF'
+echo $PGHOST
+EOF
+localhost
+```
