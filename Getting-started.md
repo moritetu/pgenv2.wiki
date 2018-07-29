@@ -178,7 +178,7 @@ EOF
 $ pgenv env -w -v 9.6.9
 file created: /Users/guests/pgenv_myenv-9.6.9
 $ pgenv exec -v 9.6.9 <<'EOF'
-echo $PGHOST
+echo \$PGHOST
 EOF
 localhost
 ```
