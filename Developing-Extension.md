@@ -8,6 +8,13 @@ pgenv will just help you to develop your extension.
 $ pgenv extension init myext
 ```
 
+You can choice another template.
+
+```bash
+$ pgenv extension init -t command -Dextname=myext myext
+```
+
+
 ### Building your extension
 
 You can build your extension for all installed version.
