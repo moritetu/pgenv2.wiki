@@ -8,7 +8,7 @@ pgenv will just help you to develop your extension.
 $ pgenv extension init myext
 ```
 
-You can choice another template.
+You can choice another templates.
 
 ```bash
 $ pgenv extension init -t command -Dextname=myext myext
