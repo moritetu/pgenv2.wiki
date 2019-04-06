@@ -52,7 +52,7 @@ After setting up your cluster, you can attach nodes to your cluster or detach no
 $ pgenv cluster -D mycluster ctrl --attach --fork-off primary standby2
 ```
 
-You can create a new standby node with `pg_baseback` command , and start it.
+You can create a new standby node with `pg_basebackup` command , and start it.
 
 ```bash
 $ pgenv cluster -D mycluster start standby2
