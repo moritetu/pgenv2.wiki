@@ -162,7 +162,7 @@ These settings are normally updated and stored into `cluster_config.sh` file by 
 
 You can customize database configuration at cluster setup. By default, pgenv reads `libexec/pgenv--cluster-callback`, but you can overwrite by loading the your script which defines behaviors.
 
-If `pgenv-cluster-callback.sh` exists on `PGENV_LOAD_PATH`, pgenv will load at cluster setup.
+If `pgenv-cluster-callback.sh` exists on `PGENV_LOAD_PATH`, pgenv will load it after default script loaded at cluster setup.
 
 ```bash
 on_primary_setup() {
