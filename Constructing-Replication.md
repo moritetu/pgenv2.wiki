@@ -157,3 +157,42 @@ replication_tree["standby2"]=""
 ```
 
 These settings are normally updated and stored into `cluster_config.sh` file by pgenv, so you do not need to edit them directly.
+
+## Configuration at cluster setup
+
+You can customize database configuration at cluster setup. By default, pgenv reads `libexec/pgenv--cluster-callback`, but you can overwrite by loading the your script which defines behaviors.
+
+If `pgenv-cluster-callback.sh` exists on `PGENV_LOAD_PATH`, pgenv will load at cluster setup.
+
+```bash
+on_primary_setup() {
+  log_trace "on_primary_setup"
+  cat <<EOF > "$include_file"
+port = $port
+EOF
+}
+
+on_primary_started() {
+  log_trace "on_primary_started"
+  : Do something
+}
+
+on_standby_setup() {
+  log_trace "on_standby_setup"
+  cat <<EOF > "$include_file"
+port = $port
+EOF
+}
+
+on_standby_recovery_setup() {
+  log_trace "on_standby_recovery_setup"
+  cat <<EOF >> "$recovery_conf"
+recovery_target_timeline = 'latest'
+EOF
+}
+
+on_standby_started() {
+  log_trace "on_standby_started"
+  : Do something
+}
+```
